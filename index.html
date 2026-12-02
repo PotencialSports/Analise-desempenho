@@ -4596,7 +4596,7 @@ function iaLimparTexto(txt){
   // remove bloco técnico de scores e marcações de bloco
   const p = iaExtrairJSON(txt);
   if(p) txt = txt.slice(0,p.ini) + txt.slice(p.fim);
-  return txt.replace(/^#+\s*BLOCO\s*\d+.*$/gim,'').replace(/^\s*\**\s*BLOCO\s*\d+.*$/gim,'').replace(/\*\*/g,'').replace(/^#+\s*/gm,'').replace(/\n{3,}/g,'\n\n').trim();
+  return txt.replace(/^#+\s*BLOCO\s*\d+.*$/gim,'').replace(/^\s*BLOCO\s*\d+\s*[—-].*$/gim,'').replace(/\*\*/g,'').replace(/^#+\s*/gm,'').replace(/\n{3,}/g,'\n\n').trim();
 }
 
 async function iaSalvar(tipo, texto, extra){
