@@ -1056,9 +1056,9 @@ canvas.rc{width:100%!important;max-width:340px;height:290px!important;display:bl
   </div>
 
   <div class="sblk" id="sa-ia">
-    <div class="stitle"><i class="ti ti-sparkles" aria-hidden="true"></i>Gerar texto estruturado</div>
-    <p class="sdesc">Preencha os campos acima e clique em gerar. O texto estruturado aparece abaixo — copie e cole no Claude, ChatGPT ou Gemini para receber o relatório completo.</p>
-    <div class="br"><button class="btn bp bp-lg" onclick="gerarA()"><i class="ti ti-sparkles" aria-hidden="true"></i>Gerar texto para IA</button></div>
+    <div class="stitle"><i class="ti ti-sparkles" aria-hidden="true"></i>Gerar relatório com IA</div>
+    <p class="sdesc">Preencha os campos acima e clique em gerar. A IA da Potencial Sports escreve o relatório completo aqui mesmo, com radar e notas por categoria.</p>
+    <div class="br"><button class="btn bp bp-lg" onclick="gerarA()"><i class="ti ti-sparkles" aria-hidden="true"></i>Gerar relatório com IA</button></div>
     <div id="atleta-out" class="hidden">
       <div class="rwrap">
         <div class="rcard"><div class="rt" id="r-nome">—</div><div class="rs" id="r-pos">—</div><canvas class="rc" id="radar-a" width="320" height="280"></canvas></div>
@@ -1067,11 +1067,11 @@ canvas.rc{width:100%!important;max-width:340px;height:290px!important;display:bl
         </div>
       </div>
       <div class="iabox">
-        <div class="iatitle"><i class="ti ti-file-text" aria-hidden="true"></i>Texto pronto para a IA <span class="stsub">copie e cole no Claude, ChatGPT ou Gemini</span></div>
+        <div class="iatitle"><i class="ti ti-file-text" aria-hidden="true"></i>Relatório</div>
         <div class="iares" id="ia-a"></div>
         <div class="fbbar">
           <span class="fbl">Avalie este relatório</span>
-          <button class="star" aria-label="1 de 5" onclick="darFB(\'atleta\',1,this)"></button><button class="star" aria-label="2 de 5" onclick="darFB(\'atleta\',2,this)"></button><button class="star" aria-label="3 de 5" onclick="darFB(\'atleta\',3,this)"></button><button class="star" aria-label="4 de 5" onclick="darFB(\'atleta\',4,this)"></button><button class="star" aria-label="5 de 5" onclick="darFB(\'atleta\',5,this)"></button>
+          <button class="star" aria-label="1 de 5" onclick="darFB('atleta',1,this)"></button><button class="star" aria-label="2 de 5" onclick="darFB('atleta',2,this)"></button><button class="star" aria-label="3 de 5" onclick="darFB('atleta',3,this)"></button><button class="star" aria-label="4 de 5" onclick="darFB('atleta',4,this)"></button><button class="star" aria-label="5 de 5" onclick="darFB('atleta',5,this)"></button>
           <span class="fbok" id="fbok-atleta">Obrigado pela avaliação</span>
           <div class="fb-actions">
             <button class="btn bs btn-sm" onclick="expTXT('ia-a',v('a-nome'))"><i class="ti ti-file-text" aria-hidden="true"></i>TXT</button>
@@ -1164,14 +1164,14 @@ canvas.rc{width:100%!important;max-width:340px;height:290px!important;display:bl
     </div>
   </div>
   <div class="sblk" id="sc-ia">
-    <div class="stitle"><i class="ti ti-sparkles" aria-hidden="true"></i>Gerar texto estruturado</div>
-    <div class="br"><button class="btn bp bp-lg" onclick="gerarC()"><i class="ti ti-sparkles" aria-hidden="true"></i>Gerar texto para IA</button></div>
+    <div class="stitle"><i class="ti ti-sparkles" aria-hidden="true"></i>Gerar relatório com IA</div>
+    <div class="br"><button class="btn bp bp-lg" onclick="gerarC()"><i class="ti ti-sparkles" aria-hidden="true"></i>Gerar relatório com IA</button></div>
     <div class="iabox hidden" id="clube-out">
-      <div class="iatitle"><i class="ti ti-file-text" aria-hidden="true"></i>Texto pronto para a IA <span class="stsub">copie e cole no Claude, ChatGPT ou Gemini</span></div>
+      <div class="iatitle"><i class="ti ti-file-text" aria-hidden="true"></i>Relatório</div>
       <div class="iares" id="ia-c"></div>
       <div class="fbbar">
         <span class="fbl">Avalie este relatório</span>
-        <button class="star" aria-label="1 de 5" onclick="darFB(\'clube\',1,this)"></button><button class="star" aria-label="2 de 5" onclick="darFB(\'clube\',2,this)"></button><button class="star" aria-label="3 de 5" onclick="darFB(\'clube\',3,this)"></button><button class="star" aria-label="4 de 5" onclick="darFB(\'clube\',4,this)"></button><button class="star" aria-label="5 de 5" onclick="darFB(\'clube\',5,this)"></button>
+        <button class="star" aria-label="1 de 5" onclick="darFB('clube',1,this)"></button><button class="star" aria-label="2 de 5" onclick="darFB('clube',2,this)"></button><button class="star" aria-label="3 de 5" onclick="darFB('clube',3,this)"></button><button class="star" aria-label="4 de 5" onclick="darFB('clube',4,this)"></button><button class="star" aria-label="5 de 5" onclick="darFB('clube',5,this)"></button>
         <span class="fbok" id="fbok-clube">Obrigado pela avaliação</span>
         <div class="fb-actions">
           <button class="btn bs btn-sm" onclick="expTXT('ia-c',v('c-nome'))"><i class="ti ti-file-text" aria-hidden="true"></i>TXT</button>
@@ -1245,14 +1245,14 @@ canvas.rc{width:100%!important;max-width:340px;height:290px!important;display:bl
     </div>
   </div>
   <div class="sblk" id="sp-ia">
-    <div class="stitle"><i class="ti ti-sparkles" aria-hidden="true"></i>Gerar texto estruturado</div>
-    <div class="br"><button class="btn bp bp-lg" onclick="gerarP()"><i class="ti ti-sparkles" aria-hidden="true"></i>Gerar texto para IA</button></div>
+    <div class="stitle"><i class="ti ti-sparkles" aria-hidden="true"></i>Gerar relatório com IA</div>
+    <div class="br"><button class="btn bp bp-lg" onclick="gerarP()"><i class="ti ti-sparkles" aria-hidden="true"></i>Gerar relatório com IA</button></div>
     <div class="iabox hidden" id="prosp-out">
-      <div class="iatitle"><i class="ti ti-file-text" aria-hidden="true"></i>Texto pronto para a IA <span class="stsub">copie e cole no Claude, ChatGPT ou Gemini</span></div>
+      <div class="iatitle"><i class="ti ti-file-text" aria-hidden="true"></i>Relatório</div>
       <div class="iares" id="ia-p"></div>
       <div class="fbbar">
         <span class="fbl">Avalie este relatório</span>
-        <button class="star" aria-label="1 de 5" onclick="darFB(\'prosp\',1,this)"></button><button class="star" aria-label="2 de 5" onclick="darFB(\'prosp\',2,this)"></button><button class="star" aria-label="3 de 5" onclick="darFB(\'prosp\',3,this)"></button><button class="star" aria-label="4 de 5" onclick="darFB(\'prosp\',4,this)"></button><button class="star" aria-label="5 de 5" onclick="darFB(\'prosp\',5,this)"></button>
+        <button class="star" aria-label="1 de 5" onclick="darFB('prosp',1,this)"></button><button class="star" aria-label="2 de 5" onclick="darFB('prosp',2,this)"></button><button class="star" aria-label="3 de 5" onclick="darFB('prosp',3,this)"></button><button class="star" aria-label="4 de 5" onclick="darFB('prosp',4,this)"></button><button class="star" aria-label="5 de 5" onclick="darFB('prosp',5,this)"></button>
         <span class="fbok" id="fbok-prosp">Obrigado pela avaliação</span>
         <div class="fb-actions">
           <button class="btn bs btn-sm" onclick="expTXT('ia-p',v('p-nome'))"><i class="ti ti-file-text" aria-hidden="true"></i>TXT</button>
@@ -1490,9 +1490,9 @@ canvas.rc{width:100%!important;max-width:340px;height:290px!important;display:bl
 
   <!-- Gerar -->
   <div class="sblk" id="pj-gerar">
-    <div class="stitle"><i class="ti ti-sparkles" aria-hidden="true"></i>Gerar plano de jogo</div>
+    <div class="stitle"><i class="ti ti-sparkles" aria-hidden="true"></i>Gerar plano de jogo com IA</div>
     <p class="sdesc">A IA vai gerar um documento completo de pré-jogo com análise do adversário, neutralização dos jogadores perigosos e plano de jogo tático.</p>
-    <div class="br"><button class="btn bp bp-lg" onclick="gerarPJ()"><i class="ti ti-sparkles" aria-hidden="true"></i>Gerar plano de jogo</button></div>
+    <div class="br"><button class="btn bp bp-lg" onclick="gerarPJ()"><i class="ti ti-sparkles" aria-hidden="true"></i>Gerar plano de jogo com IA</button></div>
     <div class="pj-out-box hidden" id="pj-output">
       <div class="pj-out-title"><i class="ti ti-swords" aria-hidden="true"></i>Plano de jogo</div>
       <div class="pj-out-text" id="pj-texto"></div>
@@ -1664,10 +1664,10 @@ canvas.rc{width:100%!important;max-width:340px;height:290px!important;display:bl
   <!-- GERAR -->
   <div class="sblk" id="bp-gerar">
     <div class="stitle"><i class="ti ti-sparkles" aria-hidden="true"></i>Gerar análise</div>
-    <p class="sdesc">O texto combina estatísticas, padrões e observações de todas as situações — pronto para colar no Claude.</p>
-    <div class="br"><button class="btn bp bp-lg" onclick="gerarBP()"><i class="ti ti-sparkles" aria-hidden="true"></i>Gerar texto para IA</button></div>
+    <p class="sdesc">O texto combina estatísticas, padrões e observações de todas as situações — a IA escreve o relatório completo aqui mesmo.</p>
+    <div class="br"><button class="btn bp bp-lg" onclick="gerarBP()"><i class="ti ti-sparkles" aria-hidden="true"></i>Gerar relatório com IA</button></div>
     <div class="vid-output-box hidden" id="bp-output">
-      <div class="vid-output-title"><i class="ti ti-file-text" aria-hidden="true"></i>Texto pronto para a IA <span class="stsub">copie e cole no Claude, ChatGPT ou Gemini</span></div>
+      <div class="vid-output-title"><i class="ti ti-file-text" aria-hidden="true"></i>Relatório</div>
       <div class="vid-output-text" id="bp-texto"></div>
       <div class="fbbar">
         <div class="fb-actions">
@@ -1831,10 +1831,10 @@ canvas.rc{width:100%!important;max-width:340px;height:290px!important;display:bl
     <div class="stitle"><i class="ti ti-sparkles" aria-hidden="true"></i>Gerar análise</div>
     <p class="sdesc">O texto estruturado vai combinar todos os eventos anotados com as observações livres — pronto para colar no Claude e receber a análise completa.</p>
     <div class="br" style="margin-bottom:0;">
-      <button class="btn bp bp-lg" onclick="gerarV()"><i class="ti ti-sparkles" aria-hidden="true"></i>Gerar texto para IA</button>
+      <button class="btn bp bp-lg" onclick="gerarV()"><i class="ti ti-sparkles" aria-hidden="true"></i>Gerar relatório com IA</button>
     </div>
     <div class="vid-output-box hidden" id="video-output">
-      <div class="vid-output-title"><i class="ti ti-file-text" aria-hidden="true"></i>Texto pronto para a IA <span class="stsub">copie e cole no Claude, ChatGPT ou Gemini</span></div>
+      <div class="vid-output-title"><i class="ti ti-file-text" aria-hidden="true"></i>Relatório</div>
       <div class="vid-output-text" id="vid-texto"></div>
       <div class="fbbar">
         <div class="fb-actions">
@@ -1934,55 +1934,55 @@ canvas.rc{width:100%!important;max-width:340px;height:290px!important;display:bl
       <div>
         <div class="cat-row">
           <div class="cat-lbl">Facilidade de uso</div>
-          <div class="cat-btns" id="cat-facilidade"><button onclick="selCat(this,\'facilidade\',1)" class="cat-btn" data-cat="facilidade">1</button>
-            <button onclick="selCat(this,\'facilidade\',2)" class="cat-btn" data-cat="facilidade">2</button>
-            <button onclick="selCat(this,\'facilidade\',3)" class="cat-btn" data-cat="facilidade">3</button>
-            <button onclick="selCat(this,\'facilidade\',4)" class="cat-btn" data-cat="facilidade">4</button>
-            <button onclick="selCat(this,\'facilidade\',5)" class="cat-btn" data-cat="facilidade">5</button>
+          <div class="cat-btns" id="cat-facilidade"><button onclick="selCat(this,'facilidade',1)" class="cat-btn" data-cat="facilidade">1</button>
+            <button onclick="selCat(this,'facilidade',2)" class="cat-btn" data-cat="facilidade">2</button>
+            <button onclick="selCat(this,'facilidade',3)" class="cat-btn" data-cat="facilidade">3</button>
+            <button onclick="selCat(this,'facilidade',4)" class="cat-btn" data-cat="facilidade">4</button>
+            <button onclick="selCat(this,'facilidade',5)" class="cat-btn" data-cat="facilidade">5</button>
             </div>
           <div class="cat-hint">1 ruim · 5 ótimo</div>
           <input type="hidden" id="fb-cat-facilidade" value="">
         </div>
 <div class="cat-row">
           <div class="cat-lbl">Qualidade das análises</div>
-          <div class="cat-btns" id="cat-qualidade"><button onclick="selCat(this,\'qualidade\',1)" class="cat-btn" data-cat="qualidade">1</button>
-            <button onclick="selCat(this,\'qualidade\',2)" class="cat-btn" data-cat="qualidade">2</button>
-            <button onclick="selCat(this,\'qualidade\',3)" class="cat-btn" data-cat="qualidade">3</button>
-            <button onclick="selCat(this,\'qualidade\',4)" class="cat-btn" data-cat="qualidade">4</button>
-            <button onclick="selCat(this,\'qualidade\',5)" class="cat-btn" data-cat="qualidade">5</button>
+          <div class="cat-btns" id="cat-qualidade"><button onclick="selCat(this,'qualidade',1)" class="cat-btn" data-cat="qualidade">1</button>
+            <button onclick="selCat(this,'qualidade',2)" class="cat-btn" data-cat="qualidade">2</button>
+            <button onclick="selCat(this,'qualidade',3)" class="cat-btn" data-cat="qualidade">3</button>
+            <button onclick="selCat(this,'qualidade',4)" class="cat-btn" data-cat="qualidade">4</button>
+            <button onclick="selCat(this,'qualidade',5)" class="cat-btn" data-cat="qualidade">5</button>
             </div>
           <div class="cat-hint">1 ruim · 5 ótimo</div>
           <input type="hidden" id="fb-cat-qualidade" value="">
         </div>
 <div class="cat-row">
           <div class="cat-lbl">Utilidade no dia a dia</div>
-          <div class="cat-btns" id="cat-utilidade"><button onclick="selCat(this,\'utilidade\',1)" class="cat-btn" data-cat="utilidade">1</button>
-            <button onclick="selCat(this,\'utilidade\',2)" class="cat-btn" data-cat="utilidade">2</button>
-            <button onclick="selCat(this,\'utilidade\',3)" class="cat-btn" data-cat="utilidade">3</button>
-            <button onclick="selCat(this,\'utilidade\',4)" class="cat-btn" data-cat="utilidade">4</button>
-            <button onclick="selCat(this,\'utilidade\',5)" class="cat-btn" data-cat="utilidade">5</button>
+          <div class="cat-btns" id="cat-utilidade"><button onclick="selCat(this,'utilidade',1)" class="cat-btn" data-cat="utilidade">1</button>
+            <button onclick="selCat(this,'utilidade',2)" class="cat-btn" data-cat="utilidade">2</button>
+            <button onclick="selCat(this,'utilidade',3)" class="cat-btn" data-cat="utilidade">3</button>
+            <button onclick="selCat(this,'utilidade',4)" class="cat-btn" data-cat="utilidade">4</button>
+            <button onclick="selCat(this,'utilidade',5)" class="cat-btn" data-cat="utilidade">5</button>
             </div>
           <div class="cat-hint">1 ruim · 5 ótimo</div>
           <input type="hidden" id="fb-cat-utilidade" value="">
         </div>
 <div class="cat-row">
           <div class="cat-lbl">Design e visual</div>
-          <div class="cat-btns" id="cat-design"><button onclick="selCat(this,\'design\',1)" class="cat-btn" data-cat="design">1</button>
-            <button onclick="selCat(this,\'design\',2)" class="cat-btn" data-cat="design">2</button>
-            <button onclick="selCat(this,\'design\',3)" class="cat-btn" data-cat="design">3</button>
-            <button onclick="selCat(this,\'design\',4)" class="cat-btn" data-cat="design">4</button>
-            <button onclick="selCat(this,\'design\',5)" class="cat-btn" data-cat="design">5</button>
+          <div class="cat-btns" id="cat-design"><button onclick="selCat(this,'design',1)" class="cat-btn" data-cat="design">1</button>
+            <button onclick="selCat(this,'design',2)" class="cat-btn" data-cat="design">2</button>
+            <button onclick="selCat(this,'design',3)" class="cat-btn" data-cat="design">3</button>
+            <button onclick="selCat(this,'design',4)" class="cat-btn" data-cat="design">4</button>
+            <button onclick="selCat(this,'design',5)" class="cat-btn" data-cat="design">5</button>
             </div>
           <div class="cat-hint">1 ruim · 5 ótimo</div>
           <input type="hidden" id="fb-cat-design" value="">
         </div>
 <div class="cat-row">
           <div class="cat-lbl">Velocidade da ferramenta</div>
-          <div class="cat-btns" id="cat-velocidade"><button onclick="selCat(this,\'velocidade\',1)" class="cat-btn" data-cat="velocidade">1</button>
-            <button onclick="selCat(this,\'velocidade\',2)" class="cat-btn" data-cat="velocidade">2</button>
-            <button onclick="selCat(this,\'velocidade\',3)" class="cat-btn" data-cat="velocidade">3</button>
-            <button onclick="selCat(this,\'velocidade\',4)" class="cat-btn" data-cat="velocidade">4</button>
-            <button onclick="selCat(this,\'velocidade\',5)" class="cat-btn" data-cat="velocidade">5</button>
+          <div class="cat-btns" id="cat-velocidade"><button onclick="selCat(this,'velocidade',1)" class="cat-btn" data-cat="velocidade">1</button>
+            <button onclick="selCat(this,'velocidade',2)" class="cat-btn" data-cat="velocidade">2</button>
+            <button onclick="selCat(this,'velocidade',3)" class="cat-btn" data-cat="velocidade">3</button>
+            <button onclick="selCat(this,'velocidade',4)" class="cat-btn" data-cat="velocidade">4</button>
+            <button onclick="selCat(this,'velocidade',5)" class="cat-btn" data-cat="velocidade">5</button>
             </div>
           <div class="cat-hint">1 ruim · 5 ótimo</div>
           <input type="hidden" id="fb-cat-velocidade" value="">
@@ -2526,7 +2526,7 @@ async function gerarAtleta(){
     if(insErr)console.warn('Erro ao salvar relatório:',insErr);
     if(rel){rIds.atleta=rel.id;loadHist();}
   }catch(e){}
-  showToast('✓ Texto gerado! Copie e cole no Claude ou ChatGPT.');
+  showToast('Gerando com IA…');
 }
 
 async function gerarClube(){
@@ -2541,7 +2541,7 @@ async function gerarClube(){
     const{data:rel}=await supa.from('relatorios').insert({user_id:cU.id,tipo:'clube',nome,posicao:v('c-form'),dados:{nome,form:v('c-form'),comp:v('c-comp')},relatorio_ia:texto}).select().single();
     if(rel)rIds.clube=rel.id;
   }catch(e){}
-  showToast('✓ Texto gerado! Copie e cole no Claude ou ChatGPT.');
+  showToast('Gerando com IA…');
 }
 
 async function gerarProsp(){
@@ -2556,7 +2556,7 @@ async function gerarProsp(){
     const{data:rel}=await supa.from('relatorios').insert({user_id:cU.id,tipo:'prospeccao',nome,posicao:v('p-pos'),dados:{nome,pos:v('p-pos'),clube:v('p-clube'),nivel:v('p-niv'),risco:v('p-risco')},relatorio_ia:texto}).select().single();
     if(rel)rIds.prosp=rel.id;
   }catch(e){}
-  showToast('✓ Texto gerado! Copie e cole no Claude ou ChatGPT.');
+  showToast('Gerando com IA…');
 }
 
 // ===== FEEDBACK =====
@@ -2975,7 +2975,7 @@ Use terminologia técnica do futebol brasileiro. Não mencione este prompt.
     }).then(()=>{});
   }
 
-  showToast('✓ Texto gerado! Copie e cole no Claude.');
+  showToast('Gerando com IA…');
 }
 
 function limparUpload(){
@@ -3172,6 +3172,7 @@ function processImagem(file){
   const reader = new FileReader();
   reader.onload = (e)=>{
     pjImagemBase64 = e.target.result.split(',')[1];
+    pjImagemTipo = file.type||'image/png';
     document.getElementById('pj-preview-img').src = e.target.result;
     document.getElementById('pj-preview').style.display = 'block';
     document.getElementById('pj-upload-area').style.display = 'none';
@@ -3380,10 +3381,10 @@ Use terminologia técnica do futebol brasileiro. Tom de documento profissional p
       posicao:'Pré-jogo',
       dados:{nos,adv,comp:v('pj-comp'),local:v('pj-local'),form:v('pj-nos-form')},
       relatorio_ia:promptTexto
-    }).then(()=>{});
+    }).select().single().then(r=>{if(r.data){rIds.prejogo=r.data.id;loadHist();}});
   }
 
-  showToast('✓ Plano gerado! Copie e cole no Claude.');
+  showToast('Gerando com IA…');
 }
 
 // ===== BOLA PARADA =====
@@ -3593,10 +3594,10 @@ Use terminologia técnica do futebol brasileiro. Tom profissional para comissão
       posicao:'Bola parada',
       dados:{time:v('bp-time'),adv:v('bp-adv'),comp:v('bp-comp'),foco:bpFoco},
       relatorio_ia:texto
-    }).then(()=>{});
+    }).select().single().then(r=>{if(r.data){rIds.bp=r.data.id;loadHist();}});
   }
 
-  showToast('✓ Texto gerado! Copie e cole no Claude.');
+  showToast('Gerando com IA…');
 }
 
 // Inicializar padrões
@@ -3990,10 +3991,10 @@ Use terminologia técnica do futebol brasileiro. Tom profissional para comissão
       posicao: foco==='atleta' ? v('v-pos') : v('v-form'),
       dados:{nome, foco, eventos: eventos.length, comp: foco==='atleta'?v('v-comp'):v('v-comp-t')},
       relatorio_ia: texto
-    }).then(()=>{});
+    }).select().single().then(r=>{if(r.data){rIds.video=r.data.id;loadHist();}});
   }
 
-  showToast('✓ Texto gerado! Copie e cole no Claude.');
+  showToast('Gerando com IA…');
 }
 
 // Inicializar eventos vazios
@@ -4567,6 +4568,114 @@ var intClube=interesseClube, addJog=addJogador, swBP=swBPSit, addPad=addPadrao;
 var carregarDash=carregarDashboard, renderDash=renderDashboard, setVFoco=setFoco;
 var addEv=addEvento, gerarV=gerarVideo;
 
+
+// ===== IA INTEGRADA (via servidor Potencial Sports no Cloudflare) =====
+const IA_URL = 'https://potencial-sports-api.douglas-augusto-marques2.workers.dev';
+let pjImagemTipo = 'image/png';
+const IA_CFG = {
+  atleta:   {box:'atleta-out',  txt:'ia-a',      ttl:'#atleta-out .iatitle'},
+  clube:    {box:'clube-out',   txt:'ia-c',      ttl:'#clube-out .iatitle'},
+  prosp:    {box:'prosp-out',   txt:'ia-p',      ttl:'#prosp-out .iatitle'},
+  prejogo:  {box:'pj-output',   txt:'pj-texto',  ttl:'#pj-output .pj-out-title'},
+  bp:       {box:'bp-output',   txt:'bp-texto',  ttl:'#bp-output .vid-output-title'},
+  video:    {box:'video-output',txt:'vid-texto', ttl:'#video-output .vid-output-title'},
+};
+const iaRodando = {};
+
+function iaExtrairJSON(txt){
+  const i = txt.indexOf('SCORES_JSON');
+  if(i<0) return null;
+  const s = txt.indexOf('{', i); if(s<0) return null;
+  let d=0, e=-1;
+  for(let k=s;k<txt.length;k++){ if(txt[k]==='{')d++; else if(txt[k]==='}'){d--; if(d===0){e=k;break;}} }
+  if(e<0) return null;
+  try{ return {json:JSON.parse(txt.slice(s,e+1)), ini:i, fim:e+1}; }catch(_){ return null; }
+}
+
+function iaLimparTexto(txt){
+  // remove bloco técnico de scores e marcações de bloco
+  const p = iaExtrairJSON(txt);
+  if(p) txt = txt.slice(0,p.ini) + txt.slice(p.fim);
+  return txt.replace(/^#+\s*BLOCO\s*\d+.*$/gim,'').replace(/^\s*BLOCO\s*\d+\s*[—-].*$/gim,'').replace(/\*\*/g,'').replace(/^#+\s*/gm,'').replace(/\n{3,}/g,'\n\n').trim();
+}
+
+async function iaSalvar(tipo, texto, extra){
+  const id = rIds[tipo]; if(!id) return;
+  try{
+    const upd = {relatorio_ia:texto};
+    if(extra && extra.dados){
+      const {data:row} = await supa.from('relatorios').select('dados').eq('id',id).single();
+      upd.dados = Object.assign({}, row?.dados||{}, extra.dados);
+    }
+    if(extra && extra.score!=null) upd.score = extra.score;
+    const r = await supa.from('relatorios').update(upd).eq('id',id);
+    if(r.error) console.warn('Não foi possível salvar o relatório da IA:', r.error);
+    else loadHist();
+  }catch(e){ console.warn('Erro ao salvar relatório da IA', e); }
+}
+
+async function gerarComIA(tipo){
+  const c = IA_CFG[tipo]; if(!c) return;
+  const el = document.getElementById(c.txt);
+  const ttl = document.querySelector(c.ttl);
+  const prompt = (el?.textContent||'').trim();
+  if(!prompt) return;
+  if(iaRodando[tipo]) return;
+  iaRodando[tipo] = true;
+  el.dataset.prompt = prompt;
+  const ttlOrig = ttl ? ttl.textContent : '';
+  if(ttl) ttl.textContent = 'A IA está escrevendo o relatório…';
+  el.innerHTML = '<div style="display:flex;align-items:center;gap:12px;color:var(--t3);padding:8px 0;"><div class="dp"><span></span><span></span><span></span></div>Gerando análise com IA — leva de 20 a 60 segundos. Pode continuar usando a ferramenta.</div>';
+  try{
+    const {data:{session}} = await supa.auth.getSession();
+    if(!session) throw new Error('Sua sessão expirou. Saia e entre de novo.');
+    const payload = {prompt, tipo};
+    if(tipo==='prejogo' && typeof pjInputMode!=='undefined' && pjInputMode==='imagem' && pjImagemBase64){
+      payload.imagem = {media_type: pjImagemTipo, data: pjImagemBase64};
+    }
+    const res = await fetch(IA_URL, {method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token}, body:JSON.stringify(payload)});
+    const data = await res.json().catch(()=>({}));
+    if(!res.ok || !data.texto) throw new Error(data.erro || ('Servidor de IA respondeu '+res.status));
+    let texto = data.texto;
+    let extra = null;
+    if(tipo==='atleta'){
+      const p = iaExtrairJSON(texto);
+      if(p && Array.isArray(p.json.categorias) && p.json.categorias.length){
+        const cats = p.json.categorias.map(x=>({categoria:String(x.categoria), valor:Math.max(0,Math.min(100,Math.round(+x.valor||0)))}));
+        renderScores('scores-a', cats, 'sg-n', 'sg-d');
+        desenharRadar('radar-a', cats.map(x=>x.categoria), cats.map(x=>x.valor), v('a-nome'));
+        const sg = p.json.score_global!=null ? Math.round(+p.json.score_global) : Math.round(cats.reduce((a,x)=>a+x.valor,0)/cats.length);
+        document.getElementById('sg-n').textContent = sg;
+        if(p.json.descricao_global) document.getElementById('sg-d').textContent = p.json.descricao_global;
+        extra = {dados:{radarData:{categorias:cats, score_global:sg}}, score:sg};
+      }
+    }
+    texto = iaLimparTexto(texto);
+    el.textContent = texto;
+    if(ttl) ttl.textContent = 'Relatório gerado pela IA da Potencial Sports';
+    showToast('✓ Relatório pronto!');
+    iaSalvar(tipo, texto, extra);
+  }catch(e){
+    console.warn('IA:', e);
+    el.textContent = prompt;
+    if(ttl) ttl.textContent = 'IA indisponível agora — copie o texto abaixo e cole no Claude ou ChatGPT';
+    showToast('⚠ '+(e.message||'Não foi possível gerar com IA.'));
+  }finally{
+    iaRodando[tipo] = false;
+  }
+}
+
+// cada botão "Gerar" monta o texto e já chama a IA
+(function(){
+  const wrap = (nome, tipo) => {
+    const orig = window[nome];
+    window[nome] = async function(){ const r = await orig.apply(this, arguments); gerarComIA(tipo); return r; };
+  };
+  wrap('gerarAtleta','atleta'); wrap('gerarClube','clube'); wrap('gerarProsp','prosp');
+  wrap('gerarPJ','prejogo'); wrap('gerarBP','bp'); wrap('gerarVideo','video');
+})();
+
+var gerarA=gerarAtleta, gerarC=gerarClube, gerarP=gerarProsp, gerarV=gerarVideo;
 
 </script>
 <script>
