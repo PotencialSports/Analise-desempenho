@@ -1164,8 +1164,13 @@ canvas.rc{width:100%!important;max-width:340px;height:290px!important;display:bl
   <div class="sblk" id="sc-pj">
     <div class="stitle"><i class="ti ti-clipboard-list" aria-hidden="true"></i>Pós-jogo (opcional)</div>
     <div class="fg">
-      <div class="fgrp"><label class="flbl">Nosso time (gols)</label><input class="finp" id="pj-n" type="number" placeholder="—"></div>
-      <div class="fgrp"><label class="flbl">Adversário (gols)</label><input class="finp" id="pj-a" type="number" placeholder="—"></div>
+      <div class="fgrp"><label class="flbl" for="pj-n">Placar final</label>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <input class="finp" id="pj-n" type="number" min="0" max="99" inputmode="numeric" placeholder="Nós" aria-label="Gols do nosso time" style="text-align:center;font-family:var(--font-num);font-size:18px;font-weight:700;" oninput="pjPlacar()">
+          <span style="font-family:var(--font-num);font-size:18px;font-weight:700;color:var(--t3);">x</span>
+          <input class="finp" id="pj-a" type="number" min="0" max="99" inputmode="numeric" placeholder="Adv." aria-label="Gols do adversário" style="text-align:center;font-family:var(--font-num);font-size:18px;font-weight:700;" oninput="pjPlacar()">
+        </div>
+      </div>
       <div class="fgrp"><label class="flbl">Resultado</label><select class="fsel" id="pj-r"><option value="">Selecione...</option><option>Vitória</option><option>Empate</option><option>Derrota</option></select></div>
       <div class="fgrp"><label class="flbl">Local</label><select class="fsel" id="pj-l"><option value="">Selecione...</option><option>Casa</option><option>Fora</option><option>Neutro</option></select></div>
       <div class="fgrp ff"><label class="flbl">Visão geral</label><textarea class="ftxt" id="pj-g" placeholder="Como foi a partida em termos gerais?"></textarea></div>
@@ -2430,6 +2435,7 @@ function addPerigoso(){
   g.querySelector('button').onclick=()=>{g.remove();renumPerigosos();};
   document.getElementById('c-jmais').before(g);renumPerigosos();g.querySelector('input').focus();
 }
+function pjPlacar(){const n=v('pj-n'),a=v('pj-a');if(n===''||a==='')return;const r=document.getElementById('pj-r');if(!r)return;r.value=+n>+a?'Vitória':+n<+a?'Derrota':'Empate';}
 function escTexto(){const n=escLabels();return ESC_SLOTS.map((id,i)=>n[i]+': '+(v(id)||'—')).join(' | ');}
 document.addEventListener('DOMContentLoaded',()=>escPorFormacao(document.getElementById('c-form')?.value));
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800);}
@@ -2548,14 +2554,14 @@ Terminologia técnica do futebol brasileiro. Tom para comissão técnica. Não m
 
 function mkPromptClube(){
   return `Você é analista tático sênior da Potencial Sports.
-Gere relatório tático: 1.IDENTIDADE TÁTICA 2.ANÁLISE DEFENSIVA 3.ANÁLISE OFENSIVA 4.TRANSIÇÕES ${v('c-adv')?'5.ADVERSÁRIO':''} ${v('pj-g')?'6.PÓS-JOGO':''} 7.PONTOS FORTES 8.PONTOS DE ATENÇÃO 9.RECOMENDAÇÕES
+Gere relatório tático: 1.IDENTIDADE TÁTICA 2.ANÁLISE DEFENSIVA 3.ANÁLISE OFENSIVA 4.TRANSIÇÕES ${v('c-adv')?'5.ADVERSÁRIO':''} ${(v('pj-g')||v('pj-n')||v('pj-r'))?'6.PÓS-JOGO':''} 7.PONTOS FORTES 8.PONTOS DE ATENÇÃO 9.RECOMENDAÇÕES
 
 CLUBE: ${v('c-nome')} | CAT: ${v('c-cat')} | COMP: ${v('c-comp')} | FORM: ${v('c-form')} | TREIN: ${v('c-trein')}
 ESCALAÇÃO (${v('c-form')}): ${escTexto()}
 OBS: ${v('c-obst')||'-'}
 MÉT: Posse:${v('c-pos')||'-'}% PPDA:${v('c-ppda')||'-'} xG:${v('c-xg')||'-'} xGA:${v('c-xga')||'-'} Gols:${v('c-gols')||'-'} GS:${v('c-gs')||'-'} Pass%:${v('c-pass')||'-'} Chutes:${v('c-chut')||'-'} Duel%:${v('c-duel')||'-'}
 ${v('c-adv')?`ADV: ${v('c-adv')} FORM:${v('c-advf')} EST:${v('c-adve')} CORREDOR:${v('c-advc')||'—'} LOCAL:${v('c-advl')} JOGADORES PERIGOSOS: ${perigososTexto()} OBS:${v('c-advo')}`:''}
-${v('pj-g')?`PJ: ${v('c-nome')||'Time'} ${v('pj-n')||'0'}x${v('pj-a')||'0'} ${v('pj-r')} ${v('pj-l')} | ${v('pj-g')} | POS:${v('pj-pos')} AT:${v('pj-at')} DEF:${v('pj-def')} OF:${v('pj-of')} REC:${v('pj-rec')}`:''}
+${['pj-n','pj-a','pj-r','pj-g','pj-pos','pj-at','pj-def','pj-of','pj-rec'].some(x=>v(x))?`PÓS-JOGO: ${v('c-nome')||'Time'} ${v('pj-n')||'?'} x ${v('pj-a')||'?'} ${v('c-adv')||'Adversário'} | Resultado: ${v('pj-r')||'—'} | Local: ${v('pj-l')||'—'} | ${v('pj-g')} | POS:${v('pj-pos')} AT:${v('pj-at')} DEF:${v('pj-def')} OF:${v('pj-of')} REC:${v('pj-rec')}`:''}
 Terminologia futebol brasileiro. Não mencione o prompt.`;
 }
 
