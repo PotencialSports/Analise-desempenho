@@ -164,6 +164,9 @@ header{background:var(--rail);border-bottom:1px solid var(--line);padding:0 20px
 
 /* ── LAYOUT ────────────────────────────────────────────────── */
 .abody{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 98px);}
+.abody.full{grid-template-columns:1fr;background:none!important;}
+#tab-campo{padding:0!important;max-width:none!important;max-height:none!important;height:calc(100vh - 98px);overflow:hidden;}
+#tab-campo iframe{width:100%;max-width:none!important;height:100%;border:0;display:block;background:#0a0d11;margin:0!important;}
 
 /* ── SIDEBAR ───────────────────────────────────────────────── */
 .sidebar{align-self:start;background:var(--rail);border-right:1px solid var(--line);padding:18px 12px;overflow-y:auto;display:flex;flex-direction:column;position:sticky;top:98px;height:calc(100vh - 98px);}
@@ -806,6 +809,7 @@ canvas.rc{width:100%!important;max-width:340px;height:290px!important;display:bl
   <button class="mtab" onclick="swTab('prejogo',this)"><i class="ti ti-swords" aria-hidden="true"></i>Pré-jogo</button>
   <button class="mtab" onclick="swTab('bolaparada',this)"><i class="ti ti-flag-3" aria-hidden="true"></i>Bola parada</button>
   <button class="mtab" onclick="swTab('video',this)"><i class="ti ti-video" aria-hidden="true"></i>Análise de vídeo</button>
+  <button class="mtab" onclick="swTab('campo',this)"><i class="ti ti-chalkboard" aria-hidden="true"></i>Campo tático <span class="tbdg">Novo</span></button>
   <span class="mtab-sep" aria-hidden="true"></span>
   <button class="mtab" onclick="swTab('hist',this)"><i class="ti ti-history" aria-hidden="true"></i>Histórico</button>
   <button class="mtab" onclick="swTab('dashboard',this)"><i class="ti ti-layout-dashboard" aria-hidden="true"></i>Dashboard</button>
@@ -1715,6 +1719,11 @@ canvas.rc{width:100%!important;max-width:340px;height:290px!important;display:bl
   </div>
 </div>
 
+<!-- ===== ABA CAMPO TÁTICO ===== -->
+<div class="mc hidden" id="tab-campo">
+  <iframe id="campoFrame" title="Campo tático" allow="fullscreen" allowfullscreen></iframe>
+</div>
+
 <!-- ===== ABA VÍDEO ===== -->
 <div class="mc hidden" id="tab-video">
   <div class="ph"><div class="ph-txt"><h1 class="pt">Análise de Vídeo Assistida</h1><div class="ps">Anote os eventos da partida e gere o texto estruturado para análise com IA.</div></div></div>
@@ -2352,7 +2361,7 @@ supa.auth.getSession().then(({data})=>{if(data.session)startApp(data.session.use
 
 // ===== NAV =====
 function swTab(t,btn){
-  ['atleta','clube','prosp','hist','feedback','lesao','video','dashboard','bolaparada','prejogo','planos'].forEach(x=>{
+  ['atleta','clube','prosp','hist','feedback','lesao','video','dashboard','bolaparada','prejogo','planos','campo'].forEach(x=>{
     const el=document.getElementById('tab-'+x);if(el)el.classList.add('hidden');
     const sb=document.getElementById('sb-'+x);if(sb)sb.classList.add('hidden');
   });
@@ -2360,6 +2369,8 @@ function swTab(t,btn){
   document.getElementById('tab-'+t).classList.remove('hidden');
   document.getElementById('sb-'+t)?.classList.remove('hidden');
   if(btn)btn.classList.add('active');
+  document.querySelector('.abody')?.classList.toggle('full',t==='campo');
+  if(t==='campo'){const f=document.getElementById('campoFrame');if(f&&!f.getAttribute('src'))f.src='campo-tatico.html';}
   if(t==='hist'){renderHist();loadHist().then(renderHist);}
   if(t==='dashboard')carregarDashboard();
   if(t==='planos')loadPlanos();
