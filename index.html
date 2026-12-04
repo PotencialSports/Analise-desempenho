@@ -1434,8 +1434,17 @@ canvas.rc{width:100%!important;max-width:340px;height:290px!important;display:bl
         <div class="fgrp"><label class="flbl">Gols sofridos (últimos 5 jogos)</label><input class="finp" id="pj-adv-gs" type="number" placeholder="—"></div>
       </div>
       <div class="fg1">
-        <div class="fgrp"><label class="flbl">Padrões ofensivos identificados <i class="tip-icon">?<span class="tip-box">Como o adversário constrói e finaliza as jogadas. Descreva padrões recorrentes.</span></i></label>
-          <textarea class="ftxt" id="pj-adv-pad-of" style="min-height:90px;" placeholder="Ex: Saída de bola pelo lateral direito, que combina com o meia e inverte para o ponta esquerdo invertido. Frequente uso de bola longa para o centroavante de referência..."></textarea>
+        <div class="fgrp"><label class="flbl">Padrões ofensivos identificados <i class="tip-icon">?<span class="tip-box">Como o adversário constrói e finaliza as jogadas, fase por fase. Preencha só o que você observou.</span></i></label>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:4px;padding:14px;border:1px solid var(--line-2,#2a3542);border-radius:10px;">
+            <div><label class="flbl" for="pj-adv-of-f1" style="color:var(--t2);font-weight:600;">1ª fase de construção</label>
+              <textarea class="ftxt" id="pj-adv-of-f1" style="min-height:70px;" placeholder="Ex: Saída com 3 (volante entre os zagueiros), goleiro participa, laterais abrem bem..."></textarea></div>
+            <div><label class="flbl" for="pj-adv-of-f2" style="color:var(--t2);font-weight:600;">2ª fase de construção</label>
+              <textarea class="ftxt" id="pj-adv-of-f2" style="min-height:70px;" placeholder="Ex: Progride pelo lateral direito, que combina com o meia e inverte para o ponta esquerdo..."></textarea></div>
+            <div><label class="flbl" for="pj-adv-of-ut" style="color:var(--t2);font-weight:600;">Último terço</label>
+              <textarea class="ftxt" id="pj-adv-of-ut" style="min-height:70px;" placeholder="Ex: Muitos cruzamentos do lado direito, centroavante ataca o primeiro pau, ponta corta para dentro e finaliza..."></textarea></div>
+            <div><label class="flbl" for="pj-adv-pad-of" style="color:var(--t2);font-weight:600;">Outros padrões <span style="font-weight:400;color:var(--t4);">(opcional)</span></label>
+              <textarea class="ftxt" id="pj-adv-pad-of" style="min-height:60px;" placeholder="Ex: Uso frequente de bola longa para o centroavante de referência..."></textarea></div>
+          </div>
         </div>
         <div class="fgrp"><label class="flbl">Vulnerabilidades identificadas <i class="tip-icon">?<span class="tip-box">Pontos fracos que podem ser explorados. Seja específico: qual zona, qual jogador, qual situação.</span></i></label>
           <textarea class="ftxt" id="pj-adv-vuln" style="min-height:90px;" placeholder="Ex: Lateral esquerdo lento na transição defensiva — explorar com contra-ataque pelo lado direito. Zagueiro direito perde duelos aéreos com frequência..."></textarea>
@@ -3371,7 +3380,10 @@ Gols marcados (últ. 5): ${v('pj-adv-gm')||'—'}
 Gols sofridos (últ. 5): ${v('pj-adv-gs')||'—'}
 
 Padrões ofensivos:
-${v('pj-adv-pad-of')||'Não informado'}
+- 1ª fase de construção: ${v('pj-adv-of-f1')||'Não informado'}
+- 2ª fase de construção: ${v('pj-adv-of-f2')||'Não informado'}
+- Último terço: ${v('pj-adv-of-ut')||'Não informado'}${v('pj-adv-pad-of')?`
+- Outros padrões: ${v('pj-adv-pad-of')}`:''}
 
 Vulnerabilidades:
 ${v('pj-adv-vuln')||'Não informado'}
