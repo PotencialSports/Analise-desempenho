@@ -1400,7 +1400,7 @@ canvas.rc{width:100%!important;max-width:340px;height:290px!important;display:bl
         <div class="fgrp"><label class="flbl">Estilo de jogo ofensivo</label>
           <select class="fsel" id="pj-adv-of">
             <option value="">Selecione...</option>
-            <option>Posse e construção baixa</option><option>Jogo direto / longo</option>
+            <option>Posse e construção baixa</option><option>Ataque posicional</option><option>Jogo direto / longo</option>
             <option>Contra-ataque veloz</option><option>Pressing alto ofensivo</option>
             <option>Jogo pelas beiradas</option><option>Jogo pelo meio</option><option>Variado</option>
           </select>
@@ -1408,9 +1408,14 @@ canvas.rc{width:100%!important;max-width:340px;height:290px!important;display:bl
         <div class="fgrp"><label class="flbl">Estilo defensivo</label>
           <select class="fsel" id="pj-adv-def">
             <option value="">Selecione...</option>
-            <option>Bloco baixo compacto</option><option>Bloco médio</option>
-            <option>Pressing alto agressivo</option><option>Marcação por zona</option>
-            <option>Marcação individual</option><option>Linha alta</option><option>Variado</option>
+            <option>Bloco baixo compacto</option><option>Bloco médio</option><option>Bloco alto</option>
+            <option>Pressing alto agressivo</option><option>Linha alta</option><option>Variado</option>
+          </select>
+        </div>
+        <div class="fgrp"><label class="flbl">Tipo de marcação</label>
+          <select class="fsel" id="pj-adv-marc">
+            <option value="">Selecione...</option>
+            <option>Marcação por zona</option><option>Marcação individual</option><option>Marcação híbrida</option>
           </select>
         </div>
         <div class="fgrp"><label class="flbl">Posse de bola média (%) <i class="tip-icon">?<span class="tip-box">Média das últimas partidas. Ex: 54</span></i></label>
@@ -3357,6 +3362,7 @@ Como neutralizar (observação do analista): ${j.como||'Não informado'}`).join(
 Formação alternativa: ${v('pj-adv-form2')||'—'}
 Estilo ofensivo: ${v('pj-adv-of')||'—'}
 Estilo defensivo: ${v('pj-adv-def')||'—'}
+Tipo de marcação: ${v('pj-adv-marc')||'—'}
 Posse de bola média: ${v('pj-adv-posse')||'—'}%
 xG médio / jogo: ${v('pj-adv-xg')||'—'}
 xGA médio / jogo: ${v('pj-adv-xga')||'—'}
