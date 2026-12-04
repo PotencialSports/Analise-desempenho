@@ -1733,7 +1733,7 @@ canvas.rc{width:100%!important;max-width:340px;height:290px!important;display:bl
 
 <!-- ===== ABA VÍDEO ===== -->
 <div class="mc hidden" id="tab-video">
-  <div class="ph"><div class="ph-txt"><h1 class="pt">Análise de Vídeo Assistida</h1><div class="ps">Anote os eventos da partida e gere o texto estruturado para análise com IA.</div></div></div>
+  <div class="ph"><div class="ph-txt"><h1 class="pt">Análise de Vídeo Assistida</h1><div class="ps">Anote os eventos da partida e a IA da Potencial Sports escreve o relatório completo.</div></div></div>
 
   <!-- Foco: atleta ou time -->
   <div class="sblk" id="sv-config">
@@ -1845,7 +1845,7 @@ canvas.rc{width:100%!important;max-width:340px;height:290px!important;display:bl
   <!-- Gerar -->
   <div class="sblk" id="sv-gerar">
     <div class="stitle"><i class="ti ti-sparkles" aria-hidden="true"></i>Gerar análise</div>
-    <p class="sdesc">O texto estruturado vai combinar todos os eventos anotados com as observações livres — pronto para colar no Claude e receber a análise completa.</p>
+    <p class="sdesc">A IA da Potencial Sports combina todos os eventos anotados com as suas observações e escreve o relatório completo aqui mesmo, em 20 a 60 segundos.</p>
     <div class="br" style="margin-bottom:0;">
       <button class="btn bp bp-lg" onclick="gerarV()"><i class="ti ti-sparkles" aria-hidden="true"></i>Gerar relatório com IA</button>
     </div>
@@ -2377,7 +2377,7 @@ function swTab(t,btn){
   document.getElementById('sb-'+t)?.classList.remove('hidden');
   if(btn)btn.classList.add('active');
   document.querySelector('.abody')?.classList.toggle('full',t==='campo');
-  if(t==='campo'){const f=document.getElementById('campoFrame');if(f&&!f.getAttribute('src'))f.src='campo-tatico.html';}
+  if(t==='campo'){const f=document.getElementById('campoFrame');if(f&&!f.getAttribute('src'))f.src='campo-tatico.html?v=4';else if(f)requestAnimationFrame(()=>{try{f.contentWindow.psWake&&f.contentWindow.psWake();}catch(_){}});}
   if(t==='hist'){renderHist();loadHist().then(renderHist);}
   if(t==='dashboard')carregarDashboard();
   if(t==='planos')loadPlanos();
@@ -3387,8 +3387,7 @@ Use terminologia técnica do futebol brasileiro. Tom de documento profissional p
 
   // Se tiver imagem, adicionar instrução
   if(temImagem){
-    resEl.textContent = promptTexto + '\n\n[IMAGEM ANEXADA — cole a imagem junto com este texto no Claude para análise completa]';
-    // Copiar automaticamente para facilitar
+    // a imagem vai junto para a IA do app (ver gerarComIA)
   }
 
   // Salvar no histórico
@@ -4632,11 +4631,11 @@ async function iaSalvar(tipo, texto, extra){
   }catch(e){ console.warn('Erro ao salvar relatório da IA', e); }
 }
 
-async function gerarComIA(tipo){
+async function gerarComIA(tipo, retry){
   const c = IA_CFG[tipo]; if(!c) return;
   const el = document.getElementById(c.txt);
   const ttl = document.querySelector(c.ttl);
-  const prompt = (el?.textContent||'').trim();
+  const prompt = ((retry && el?.dataset.pending) || el?.textContent || '').trim();
   if(!prompt) return;
   if(iaRodando[tipo]) return;
   iaRodando[tipo] = true;
@@ -4670,14 +4669,17 @@ async function gerarComIA(tipo){
     }
     texto = iaLimparTexto(texto);
     el.textContent = texto;
+    delete el.dataset.pending;
     if(ttl) ttl.textContent = 'Relatório gerado pela IA da Potencial Sports';
     showToast('✓ Relatório pronto!');
     iaSalvar(tipo, texto, extra);
   }catch(e){
     console.warn('IA:', e);
-    el.textContent = prompt;
-    if(ttl) ttl.textContent = 'IA indisponível agora — copie o texto abaixo e cole no Claude ou ChatGPT';
-    showToast('⚠ '+(e.message||'Não foi possível gerar com IA.'));
+    el.dataset.pending = prompt;
+    const msg = String(e.message||'Não foi possível gerar o relatório agora.').replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+    el.innerHTML = '<div style="display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:6px 0;"><div style="color:var(--t2);">Não deu para gerar o relatório agora. '+msg+'</div><button class="btn bp btn-sm" type="button" onclick="gerarComIA(\''+tipo+'\',true)"><i class="ti ti-refresh" aria-hidden="true"></i>Tentar de novo</button></div>';
+    if(ttl) ttl.textContent = 'Relatório não gerado';
+    showToast('⚠ '+(e.message||'Não foi possível gerar o relatório agora.'));
   }finally{
     iaRodando[tipo] = false;
   }

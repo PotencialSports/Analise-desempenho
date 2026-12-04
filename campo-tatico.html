@@ -689,6 +689,8 @@ let CW=0,CH=0,DPR=1,T0=null,need=true;
 function $(s){return document.querySelector(s)}
 function resize(){
   const st=$('#stage').getBoundingClientRect();
+  // escondido (outra aba, janela minimizada): mantém o tamanho anterior e espera voltar
+  if(st.width<60||st.height<60)return;
   const aw=st.width-20,ah=st.height-20,ar=S.fmt==='9:16'?9/16:16/9;
   let w=aw,h=w/ar;if(h>ah){h=ah;w=h*ar;}
   DPR=window.devicePixelRatio||1;CW=Math.round(w*DPR);CH=Math.round(h*DPR);
@@ -711,11 +713,16 @@ function render(){
   }
 }
 let lastTs=0;
+let lastSz='';
+loop.n=0;
+function checkSize(){const st=$('#stage').getBoundingClientRect();const k=Math.round(st.width)+'x'+Math.round(st.height)+'@'+(window.devicePixelRatio||1);if(k!==lastSz&&st.width>=60&&st.height>=60){lastSz=k;resize();}}
+function wake(){checkSize();need=true;}
 function loop(ts){
   const dt=Math.min(.05,(ts-lastTs)/1000);lastTs=ts;
   if(ui.playing&&!ui.paused){ui.t+=dt*ui.speed;const tot=timeline().total;const [r0,r1]=ui.range||[0,tot+.6];
     if(ui.t>=r1){if(ui.loop)ui.t=r0;else if(ui.range){ui.t=r1;ui.paused=true;setPlayIco();}else stop();}need=true;}
   if(ui.playing){const tot=timeline().total;scrubSync(ui.t,tot);}
+  if((++loop.n)%30===0)checkSize();
   if(need){need=false;render();}
   requestAnimationFrame(loop);
 }
@@ -1180,7 +1187,12 @@ function applyTips(){
   $('#bPng').onclick=exportPng;$('#bRec').onclick=openRec;
   $('#recCancel').onclick=()=>$('#recModal').classList.remove('on');$('#recGo').onclick=record;
   window.addEventListener('resize',resize);
-  new ResizeObserver(resize).observe($('#stage'));
+  new ResizeObserver(wake).observe($('#stage'));
+  // ao voltar para a aba/janela, redesenha (o navegador pode ter descartado o desenho)
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();});
+  window.addEventListener('focus',wake);window.addEventListener('pageshow',wake);
+  cv.addEventListener('contextrestored',wake);
+  window.psWake=wake;
   document.addEventListener('keydown',e=>{
     if(e.target.matches('input,select,textarea'))return;
     const k=e.key.toLowerCase();
