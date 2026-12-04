@@ -1447,7 +1447,13 @@ canvas.rc{width:100%!important;max-width:340px;height:290px!important;display:bl
           </div>
         </div>
         <div class="fgrp"><label class="flbl">Vulnerabilidades identificadas <i class="tip-icon">?<span class="tip-box">Pontos fracos que podem ser explorados. Seja específico: qual zona, qual jogador, qual situação.</span></i></label>
-          <textarea class="ftxt" id="pj-adv-vuln" style="min-height:90px;" placeholder="Ex: Lateral esquerdo lento na transição defensiva — explorar com contra-ataque pelo lado direito. Zagueiro direito perde duelos aéreos com frequência..."></textarea>
+          <div style="display:flex;flex-direction:column;gap:12px;margin:4px 0 10px;padding:14px;border:1px solid var(--line-2,#2a3542);border-radius:10px;" id="pj-vuln-op">
+            <div style="font-size:13px;color:var(--t3);">Marque o que você observou, no conceito do jogo de posição. Use o campo abaixo para detalhar.</div>
+            <div><div class="flbl" style="color:var(--t2);font-weight:600;margin-bottom:6px;">Superioridades que o adversário concede</div><div class="cr"><button type="button" class="chip" data-v="Superioridade numérica na saída de bola" title="Pressiona com menos jogadores do que temos na 1ª fase (ex.: 3 contra 2)." aria-pressed="false" onclick="pjVuln(this)">Superioridade numérica na saída de bola</button><button type="button" class="chip" data-v="Superioridade posicional" title="Deixa jogador livre entre as linhas ou nas costas da pressão." aria-pressed="false" onclick="pjVuln(this)">Superioridade posicional</button><button type="button" class="chip" data-v="Superioridade qualitativa" title="Tem um duelo 1 contra 1 que podemos vencer (ex.: nosso ponta contra lateral lento)." aria-pressed="false" onclick="pjVuln(this)">Superioridade qualitativa</button></div></div>
+            <div><div class="flbl" style="color:var(--t2);font-weight:600;margin-bottom:6px;">Espaços mal ocupados</div><div class="cr"><button type="button" class="chip" data-v="Espaço entre linhas" title="Distância grande entre meio-campo e defesa." aria-pressed="false" onclick="pjVuln(this)">Espaço entre linhas</button><button type="button" class="chip" data-v="Meio-espaço direito desprotegido" title="Corredor entre o lateral e o zagueiro do lado direito deles." aria-pressed="false" onclick="pjVuln(this)">Meio-espaço direito desprotegido</button><button type="button" class="chip" data-v="Meio-espaço esquerdo desprotegido" title="Corredor entre o lateral e o zagueiro do lado esquerdo deles." aria-pressed="false" onclick="pjVuln(this)">Meio-espaço esquerdo desprotegido</button><button type="button" class="chip" data-v="Costas da linha defensiva" title="Linha alta sem pressão na bola: espaço para profundidade." aria-pressed="false" onclick="pjVuln(this)">Costas da linha defensiva</button><button type="button" class="chip" data-v="Lado fraco exposto" title="Bascula muito para o lado da bola: inversões chegam com espaço." aria-pressed="false" onclick="pjVuln(this)">Lado fraco exposto</button><button type="button" class="chip" data-v="Bloco longo" title="Setores distantes entre si, time pouco compacto." aria-pressed="false" onclick="pjVuln(this)">Bloco longo</button></div></div>
+            <div><div class="flbl" style="color:var(--t2);font-weight:600;margin-bottom:6px;">Comportamentos defensivos</div><div class="cr"><button type="button" class="chip" data-v="Pressão sem cobertura" title="Quem pressiona não tem cobertura atrás; um passe quebra a pressão." aria-pressed="false" onclick="pjVuln(this)">Pressão sem cobertura</button><button type="button" class="chip" data-v="Linha defensiva desalinhada" title="Zagueiros e laterais não sobem e descem juntos." aria-pressed="false" onclick="pjVuln(this)">Linha defensiva desalinhada</button><button type="button" class="chip" data-v="Transição defensiva lenta" title="Demora para se reorganizar depois de perder a bola." aria-pressed="false" onclick="pjVuln(this)">Transição defensiva lenta</button><button type="button" class="chip" data-v="Estrutura de equilíbrio frágil" title="Poucos jogadores protegendo atrás quando o time ataca." aria-pressed="false" onclick="pjVuln(this)">Estrutura de equilíbrio frágil</button><button type="button" class="chip" data-v="Erros na saída sob pressão" title="Perde a bola quando é pressionado na 1ª fase." aria-pressed="false" onclick="pjVuln(this)">Erros na saída sob pressão</button></div></div>
+          </div>
+          <textarea class="ftxt" id="pj-adv-vuln" aria-label="Detalhes das vulnerabilidades" style="min-height:90px;" placeholder="Ex: Lateral esquerdo lento na transição defensiva — explorar com contra-ataque pelo lado direito. Zagueiro direito perde duelos aéreos com frequência..."></textarea>
         </div>
         <div class="fgrp"><label class="flbl">Bola parada do adversário <i class="tip-icon">?<span class="tip-box">Padrões de escanteio, falta e lateral do adversário. O que eles repetem?</span></i></label>
           <textarea class="ftxt" id="pj-adv-bp" style="min-height:80px;" placeholder="Ex: Escanteio sempre no segundo pau com bloqueio do 9 para o 5 chegar de trás. Cobrador de falta é o camisa 10 sempre no canto esquerdo do goleiro..."></textarea>
@@ -2450,6 +2456,8 @@ function addPerigoso(){
   document.getElementById('c-jmais').before(g);renumPerigosos();g.querySelector('input').focus();
 }
 function pjPlacar(){const n=v('pj-n'),a=v('pj-a');if(n===''||a==='')return;const r=document.getElementById('pj-r');if(!r)return;r.value=+n>+a?'Vitória':+n<+a?'Derrota':'Empate';}
+function pjVuln(b){const on=!b.classList.contains('sel');b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on);}
+function pjVulnTexto(){const l=[...document.querySelectorAll('#pj-vuln-op .chip.sel')].map(b=>'- '+b.dataset.v+': '+(b.title||b.dataset.tip||''));return l.length?l.join(String.fromCharCode(10)):'Nenhuma marcada';}
 function escTexto(){const n=escLabels();return ESC_SLOTS.map((id,i)=>n[i]+': '+(v(id)||'—')).join(' | ');}
 document.addEventListener('DOMContentLoaded',()=>escPorFormacao(document.getElementById('c-form')?.value));
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800);}
@@ -3342,7 +3350,7 @@ function renderJogadores(){
     </div>`).join('');
 }
 
-function limparPJ(){
+function limparPJ(){document.querySelectorAll('#pj-vuln-op .chip.sel').forEach(b=>{b.classList.remove('sel');b.setAttribute('aria-pressed','false');});
   pjJogadores=[];pjImagemBase64=null;pjInputMode='manual';
   renderJogadores();removerImagem();
   document.querySelectorAll('#tab-prejogo input,#tab-prejogo select,#tab-prejogo textarea').forEach(el=>{
@@ -3385,8 +3393,9 @@ Padrões ofensivos:
 - Último terço: ${v('pj-adv-of-ut')||'Não informado'}${v('pj-adv-pad-of')?`
 - Outros padrões: ${v('pj-adv-pad-of')}`:''}
 
-Vulnerabilidades:
-${v('pj-adv-vuln')||'Não informado'}
+Vulnerabilidades (jogo de posição):
+${pjVulnTexto()}
+Detalhes do analista: ${v('pj-adv-vuln')||'Não informado'}
 
 Bola parada:
 ${v('pj-adv-bp')||'Não informado'}
