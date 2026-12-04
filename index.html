@@ -1152,7 +1152,8 @@ canvas.rc{width:100%!important;max-width:340px;height:290px!important;display:bl
     <div class="fg">
       <div class="fgrp"><label class="flbl">Nome</label><input class="finp" id="c-adv" placeholder="Nome do adversário"></div>
       <div class="fgrp"><label class="flbl">Formação</label><select class="fsel" id="c-advf"><option value="">Selecione...</option><option>4-3-3</option><option>4-4-2</option><option>4-2-3-1</option><option>4-1-4-1</option><option>4-3-2-1</option><option>4-5-1</option><option>4-4-1-1</option><option>3-5-2</option><option>3-4-3</option><option>3-4-2-1</option><option>3-6-1</option><option>5-3-2</option><option>5-4-1</option><option>5-2-3</option></select></div>
-      <div class="fgrp"><label class="flbl">Estilo de jogo</label><select class="fsel" id="c-adve"><option value="">Selecione...</option><option>Posse e construção baixa</option><option>Jogo direto / longo</option><option>Contra-ataque</option><option>Pressing alto</option><option>Bloco baixo</option><option>Pelas beiradas</option><option>Pelo meio</option></select></div>
+      <div class="fgrp"><label class="flbl">Estilo de jogo</label><select class="fsel" id="c-adve"><option value="">Selecione...</option><option>Posse e construção baixa</option><option>Jogo direto / longo</option><option>Contra-ataque</option><option>Bloco alto</option><option>Bloco baixo</option></select></div>
+      <div class="fgrp"><label class="flbl">Corredor preferencial</label><select class="fsel" id="c-advc"><option value="">Selecione...</option><option>Corredor central</option><option>Corredor direito</option><option>Corredor esquerdo</option></select></div>
       <div class="fgrp"><label class="flbl">Local</label><select class="fsel" id="c-advl"><option value="">Selecione...</option><option>Casa</option><option>Fora</option><option>Neutro</option></select></div>
       <div class="fgrp"><label class="flbl">Jogador perigoso 1</label><input class="finp" id="c-j1" placeholder="Nome e posição"></div>
       <div class="fgrp"><label class="flbl">Jogador perigoso 2</label><input class="finp" id="c-j2" placeholder="Nome e posição"></div>
@@ -2553,7 +2554,7 @@ CLUBE: ${v('c-nome')} | CAT: ${v('c-cat')} | COMP: ${v('c-comp')} | FORM: ${v('c
 ESCALAÇÃO (${v('c-form')}): ${escTexto()}
 OBS: ${v('c-obst')||'-'}
 MÉT: Posse:${v('c-pos')||'-'}% PPDA:${v('c-ppda')||'-'} xG:${v('c-xg')||'-'} xGA:${v('c-xga')||'-'} Gols:${v('c-gols')||'-'} GS:${v('c-gs')||'-'} Pass%:${v('c-pass')||'-'} Chutes:${v('c-chut')||'-'} Duel%:${v('c-duel')||'-'}
-${v('c-adv')?`ADV: ${v('c-adv')} FORM:${v('c-advf')} EST:${v('c-adve')} LOCAL:${v('c-advl')} JOGADORES PERIGOSOS: ${perigososTexto()} OBS:${v('c-advo')}`:''}
+${v('c-adv')?`ADV: ${v('c-adv')} FORM:${v('c-advf')} EST:${v('c-adve')} CORREDOR:${v('c-advc')||'—'} LOCAL:${v('c-advl')} JOGADORES PERIGOSOS: ${perigososTexto()} OBS:${v('c-advo')}`:''}
 ${v('pj-g')?`PJ: ${v('c-nome')||'Time'} ${v('pj-n')||'0'}x${v('pj-a')||'0'} ${v('pj-r')} ${v('pj-l')} | ${v('pj-g')} | POS:${v('pj-pos')} AT:${v('pj-at')} DEF:${v('pj-def')} OF:${v('pj-of')} REC:${v('pj-rec')}`:''}
 Terminologia futebol brasileiro. Não mencione o prompt.`;
 }
