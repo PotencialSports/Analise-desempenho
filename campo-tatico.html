@@ -49,7 +49,12 @@ body.tlmin .app{grid-template-rows:52px 1fr 52px}body.tlmin .frames,body.tlmin .
 .tb svg{width:20px;height:20px}
 .tb:hover{color:var(--t1);background:#141414}
 .tb.on{background:var(--vd);border-color:var(--vm);color:var(--v)}
-.tb .tip{position:absolute;left:52px;top:50%;transform:translateY(-50%);background:#1a1a1a;border:1px solid var(--b2);padding:5px 9px;border-radius:6px;font-size:11.5px;color:var(--t1);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .1s;z-index:20}
+#tt{position:fixed;z-index:100;max-width:260px;background:#121820f7;backdrop-filter:blur(8px);border:1px solid var(--b3);border-radius:9px;padding:8px 11px;box-shadow:0 10px 30px #000a;pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .12s,transform .12s}
+#tt.on{opacity:1;transform:none}
+#tt b{display:flex;align-items:center;gap:8px;font-family:'Barlow Semi Condensed',sans-serif;font-size:13.5px;font-weight:600;color:var(--t1)}
+#tt b kbd{margin-left:auto;font:600 11px Barlow,sans-serif;color:var(--t2);background:#1d2531;border:1px solid var(--b3);border-radius:4px;padding:0 5px}
+#tt span{display:block;font-size:12.5px;line-height:1.4;color:var(--t2);margin-top:3px}
+.tb .tipx{position:absolute;left:52px;top:50%;transform:translateY(-50%);background:#1a1a1a;border:1px solid var(--b2);padding:5px 9px;border-radius:6px;font-size:11.5px;color:var(--t1);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .1s;z-index:20}
 .tb .tip kbd{color:var(--t3);margin-left:6px;font-family:inherit}
 .tb:hover .tip{opacity:1}
 .sep{width:28px;height:1px;background:var(--b1);margin:6px 0}
@@ -273,6 +278,7 @@ body.present .zoom{display:none}
 </div>
 
 <div class="hint toast" id="toast"></div>
+<div id="tt" role="tooltip"><b></b><span></span></div>
 
 <div class="modal-bg" id="recModal">
   <div class="modal">
@@ -813,11 +819,11 @@ function setTool(t){ui.tool=t;document.querySelectorAll('.tb[data-t]').forEach(b
 function buildTools(){
   const el=$('#tools');let html='';
   for(const t of TOOLS){if(!t){html+='<div class="sep"></div>';continue;}
-    html+=`<button class="tb" data-t="${t[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[t[0]]}</svg><span class="tip">${t[1]}<kbd>${t[2]}</kbd></span></button>`;}
+    html+=`<button class="tb" data-t="${t[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[t[0]]}</svg></button>`;}
   html+='<div class="sep"></div>';
   DCOL.forEach(c=>html+=`<div class="sw${c===ui.dcol?' on':''}" data-c="${c}" style="background:${c}" title="Cor do desenho"></div>`);
-  html+=`<div class="sep"></div><button class="tb" id="bDelLast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-1"/></svg><span class="tip">Apagar último desenho</span></button>
-  <button class="tb" id="bDelAll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span class="tip">Apagar todos os desenhos do quadro</span></button>`;
+  html+=`<div class="sep"></div><button class="tb" id="bDelLast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-1"/></svg></button>
+  <button class="tb" id="bDelAll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>`;
   el.innerHTML=html;
   el.addEventListener('click',e=>{const b=e.target.closest('.tb');if(b)setTool(b.dataset.t);
     const s=e.target.closest('.sw');if(s){ui.dcol=s.dataset.c;el.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===s));const d=findSel();if(isDraw(d)){snap();d.color=ui.dcol;changed();inspector();}}
@@ -1030,6 +1036,102 @@ function uiPrefs(save){
 function togglePanel(){document.body.classList.toggle('nopanel');uiPrefs(true);setTimeout(resize,30);}
 function toggleTl(){document.body.classList.toggle('tlmin');$('#bTl svg').innerHTML=document.body.classList.contains('tlmin')?'<path d="m6 15 6-6 6 6"/>':'<path d="m6 9 6 6 6-6"/>';uiPrefs(true);setTimeout(resize,30);}
 
+/* ---------- dicas (nome + o que faz) ---------- */
+const TOOL_DESC={
+ select:'Clique numa peça ou desenho para selecionar e arraste para mover. Arraste no campo vazio para selecionar várias peças.',
+ playerA:'Clique no campo para colocar um jogador da sua equipe. O número é dado automaticamente.',
+ playerB:'Clique no campo para colocar um jogador adversário.',
+ playerC:'Jogador coringa (terceira cor), útil para treinos e rondos.',
+ ball:'Clique para posicionar a bola. Shift+clique coloca uma bola extra.',
+ cone:'Coloca cones para montar exercícios e marcações.',
+ goal:'Coloca um mini-gol. Gire a direção no painel da direita.',
+ pole:'Coloca estacas (manequins) para treinos.',
+ run:'Seta contínua: movimento do jogador sem a bola. Arraste do jogador até o destino.',
+ pass:'Seta tracejada: trajetória do passe. Arraste da bola até quem recebe.',
+ dribble:'Seta ondulada: jogador conduzindo a bola.',
+ line:'Linha reta sem seta, para alinhar linhas defensivas ou medir distâncias.',
+ pen:'Desenhe à mão livre, como numa lousa.',
+ rect:'Marca uma zona retangular do campo (ex.: zona de pressão).',
+ ellipse:'Marca uma zona oval do campo.',
+ area:'Contorne qualquer área à mão livre e ela fica preenchida.',
+ text:'Clique no campo para escrever um texto.'
+};
+const TIPS={
+ '#bUndo':['Desfazer','Volta a última alteração.','Ctrl+Z'],
+ '#bRedo':['Refazer','Refaz o que foi desfeito.','Ctrl+Shift+Z'],
+ '#bOpen':['Abrir jogada','Abre um arquivo .json de uma jogada salva antes.'],
+ '#bSave':['Salvar jogada','Baixa a jogada como arquivo .json para abrir e editar depois.'],
+ '#bPng':['Exportar imagem','Baixa o quadro atual como imagem PNG em alta resolução.'],
+ '#bHtml':['Baixar como página','Gera uma página que abre em qualquer navegador, mesmo sem internet, com a animação em loop. Ideal para mandar ao atleta.'],
+ '#bPanel':['Painel lateral','Mostra ou esconde o painel da direita para deixar o campo maior.','\\'],
+ '#bPresent':['Apresentar','Tela cheia só com o campo, para aulas ou gravar a tela.','F'],
+ '#bRec':['Exportar vídeo','Grava a animação inteira em MP4, com título, legendas e marca.'],
+ '#fmtSeg [data-f="16:9"]':['Formato 16:9','Horizontal, para YouTube, aulas e apresentações.'],
+ '#fmtSeg [data-f="9:16"]':['Formato 9:16','Vertical, para Reels, Stories e TikTok. O campo fica em pé.'],
+ '#boardTitle':['Nome da jogada','Aparece na abertura do vídeo e no nome dos arquivos.'],
+ '#bPlay':['Reproduzir / pausar','Toca a animação a partir do quadro atual.','Espaço'],
+ '#bStop':['Parar','Para a animação e volta a editar.'],
+ '#bPlayCur':['Tocar só este quadro','Mostra só o movimento que leva ao quadro selecionado.'],
+ '#bTl':['Recolher linha do tempo','Esconde as miniaturas para o campo ficar maior.'],
+ '#bLoop':['Repetir','Toca a animação em loop sem parar.'],
+ '#scrub':['Linha do tempo','Arraste para ver qualquer momento da animação.'],
+ '#bAdd':['Novo quadro','Copia as posições atuais para um novo quadro. Depois é só mover as peças.','N'],
+ '#zHand':['Mão','Com ela ligada, arrastar move o campo em vez das peças. Também funciona com o botão direito do mouse.'],
+ '#zOut':['Diminuir zoom','Afasta o campo.','−'],
+ '#zIn':['Aumentar zoom','Aproxima o campo. A rodinha do mouse também dá zoom.','+'],
+ '#zLbl':['Nível de zoom','Clique para voltar a 100%.','0'],
+ '#zFit':['Ajustar à tela','Volta o campo inteiro para a tela.','0'],
+ '#bDelLast':['Apagar último desenho','Remove a última seta, zona ou texto deste quadro.'],
+ '#bDelAll':['Apagar todos os desenhos','Limpa todos os desenhos deste quadro. As peças ficam.'],
+ '#bFromArrows':['Próximo quadro pelas setas','Cria o quadro seguinte levando cada jogador e a bola até a ponta da sua seta.'],
+ '#colA':['Cor da sua equipe','Escolha a cor dos jogadores da equipe A.'],'#colB':['Cor do adversário','Escolha a cor dos jogadores da equipe B.'],'#colC':['Cor do coringa','Escolha a cor dos coringas.'],
+ '#nameA':['Nome da sua equipe',''],'#nameB':['Nome do adversário',''],'#nameC':['Nome do coringa',''],
+ '#formA':['Formação da sua equipe','Posiciona automaticamente os 11 jogadores no quadro atual.'],'#formB':['Formação do adversário','Posiciona automaticamente os 11 adversários no quadro atual.'],
+ '#bOnlyA':['Só minha equipe','Remove todos os adversários do campo.'],
+ '#bClear':['Limpar campo','Começa do zero: remove peças, desenhos e quadros.'],
+ '#viewSeg [data-v="full"]':['Campo inteiro','Mostra o campo todo.'],'#viewSeg [data-v="half"]':['Campo de ataque','Mostra só a metade de ataque, com mais detalhe.'],'#viewSeg [data-v="def"]':['Campo de defesa','Mostra só a metade defensiva.'],
+ '#themeSeg [data-t="grass"]':['Estilo grama','Gramado verde realista.'],'#themeSeg [data-t="dark"]':['Estilo Potencial','Campo escuro com linhas verdes da marca.'],'#themeSeg [data-t="board"]':['Estilo lousa','Fundo branco, como prancheta.'],'#themeSeg [data-t="blue"]':['Estilo azul','Campo azul, bom para contraste.'],
+ '#pieceScale':['Tamanho das peças','Aumenta ou diminui todas as peças de uma vez.'],
+ '#togLines':['Linhas do campo','Liga ou desliga as marcações do campo.'],
+ '.tog[data-o="names"]':['Nomes dos jogadores','Mostra o nome embaixo de cada jogador.'],
+ '.tog[data-o="ghost"]':['Fantasma','Mostra apagado onde as peças estavam no quadro anterior.'],
+ '.tog[data-o="trails"]':['Rastro','Desenha um rastro atrás das peças durante a animação.'],
+ '.tog[data-o="caption"]':['Legenda no vídeo','Mostra a legenda de cada quadro na animação e no vídeo.'],
+ '.tog[data-o="mark"]':['Marca','Mostra a marca Potencial Sports no canto.'],
+ '#caption':['Legenda do quadro','Texto que aparece embaixo durante este quadro.'],
+ '#moveDur':['Tempo de movimento','Quantos segundos as peças levam para chegar neste quadro.'],
+ '#holdDur':['Pausa','Quantos segundos o quadro fica parado antes do próximo movimento.'],
+ '#speedSeg button':['Velocidade','Velocidade da reprodução e do vídeo exportado.'],
+ '.fr':['Quadro','Clique para editar este momento da jogada.'],
+ '.fr .x':['Excluir quadro','Remove este quadro da animação.'],
+ '.sw':['Cor do desenho','Cor das próximas setas, zonas e textos. Com um desenho selecionado, muda a cor dele.'],
+ '#iDel':['Remover','Apaga o que está selecionado.','Del'],
+ '#pPlay':['Reproduzir / pausar','','Espaço'],'#pRestart':['Do início','Recomeça a animação.'],'#pPrev':['Quadro anterior','','←'],'#pNext':['Próximo quadro','','→'],'#pExit':['Sair da apresentação','','Esc']
+};
+function applyTips(){
+  queueMicrotask(()=>document.querySelectorAll('[data-tip]').forEach(el=>{if(!el.getAttribute('aria-label')&&!el.textContent.trim())el.setAttribute('aria-label',el.dataset.tip);}));
+  for(const t of TOOLS){if(!t)continue;const b=document.querySelector(`.tb[data-t="${t[0]}"]`);if(b){b.dataset.tip=t[1];b.dataset.desc=TOOL_DESC[t[0]]||'';b.dataset.key=t[2];b.removeAttribute('title');}}
+  for(const [sel,[n,d,k]] of Object.entries(TIPS))document.querySelectorAll(sel).forEach(el=>{el.dataset.tip=n;el.dataset.desc=d||'';if(k)el.dataset.key=k;el.removeAttribute('title');});
+  document.querySelectorAll('[title]').forEach(el=>{if(el.tagName==='HTML'||el.closest('#tt'))return;el.dataset.tip=el.title;el.removeAttribute('title');});
+}
+(function tipEngine(){
+  const tt=document.getElementById('tt');let cur=null,tm=null;
+  const show=el=>{
+    tt.querySelector('b').innerHTML=esc(el.dataset.tip)+(el.dataset.key?`<kbd>${esc(el.dataset.key)}</kbd>`:'');
+    const sp=tt.querySelector('span');sp.textContent=el.dataset.desc||'';sp.style.display=el.dataset.desc?'':'none';
+    tt.classList.add('on');
+    const r=el.getBoundingClientRect(),w=tt.offsetWidth,h=tt.offsetHeight,W=innerWidth,H=innerHeight;let x,y;
+    if(el.closest('.tools')){x=r.right+10;y=r.top+r.height/2-h/2;}
+    else if(r.bottom+h+10<H){x=r.left+r.width/2-w/2;y=r.bottom+8;}
+    else{x=r.left+r.width/2-w/2;y=r.top-h-8;}
+    tt.style.left=Math.max(8,Math.min(W-w-8,x))+'px';tt.style.top=Math.max(8,Math.min(H-h-8,y))+'px';
+  };
+  document.addEventListener('mouseover',e=>{const el=e.target.closest('[data-tip]');if(el===cur)return;cur=el;clearTimeout(tm);
+    if(!el){tt.classList.remove('on');return;}tm=setTimeout(()=>show(el),tt.classList.contains('on')?0:280);});
+  document.addEventListener('pointerdown',()=>{clearTimeout(tm);tt.classList.remove('on');cur=null;},true);
+  let pend=false;new MutationObserver(()=>{if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;applyTips();});}).observe(document.body,{childList:true,subtree:true});
+})();
+
 /* ====================== INICIALIZAÇÃO ====================== */
 (function init(){
   try{if(window.top!==window)document.body.classList.add('embedded');}catch(e){document.body.classList.add('embedded');}
@@ -1103,6 +1205,7 @@ function toggleTl(){document.body.classList.toggle('tlmin');$('#bTl svg').innerH
   });
   document.fonts.ready.then(()=>{need=true;buildFrames();});
   if(EMB){present(true,true);ui.loop=true;$('#bLoop').classList.add('on');ui.t=0;startPlay();}
+  applyTips();
   requestAnimationFrame(loop);
 })();
 </script>
