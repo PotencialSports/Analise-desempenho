@@ -1151,11 +1151,12 @@ canvas.rc{width:100%!important;max-width:340px;height:290px!important;display:bl
     <div class="stitle"><i class="ti ti-vs" aria-hidden="true"></i>Adversário (opcional)</div>
     <div class="fg">
       <div class="fgrp"><label class="flbl">Nome</label><input class="finp" id="c-adv" placeholder="Nome do adversário"></div>
-      <div class="fgrp"><label class="flbl">Formação</label><select class="fsel" id="c-advf"><option value="">Selecione...</option><option>4-3-3</option><option>4-4-2</option><option>4-2-3-1</option><option>3-5-2</option><option>3-4-3</option><option>5-3-2</option></select></div>
+      <div class="fgrp"><label class="flbl">Formação</label><select class="fsel" id="c-advf"><option value="">Selecione...</option><option>4-3-3</option><option>4-4-2</option><option>4-2-3-1</option><option>4-1-4-1</option><option>4-3-2-1</option><option>4-5-1</option><option>4-4-1-1</option><option>3-5-2</option><option>3-4-3</option><option>3-4-2-1</option><option>3-6-1</option><option>5-3-2</option><option>5-4-1</option><option>5-2-3</option></select></div>
       <div class="fgrp"><label class="flbl">Estilo de jogo</label><select class="fsel" id="c-adve"><option value="">Selecione...</option><option>Posse e construção baixa</option><option>Jogo direto / longo</option><option>Contra-ataque</option><option>Pressing alto</option><option>Bloco baixo</option><option>Pelas beiradas</option><option>Pelo meio</option></select></div>
       <div class="fgrp"><label class="flbl">Local</label><select class="fsel" id="c-advl"><option value="">Selecione...</option><option>Casa</option><option>Fora</option><option>Neutro</option></select></div>
       <div class="fgrp"><label class="flbl">Jogador perigoso 1</label><input class="finp" id="c-j1" placeholder="Nome e posição"></div>
       <div class="fgrp"><label class="flbl">Jogador perigoso 2</label><input class="finp" id="c-j2" placeholder="Nome e posição"></div>
+      <div class="fgrp ff" id="c-jmais"><button type="button" class="btn bg btn-sm" onclick="addPerigoso()" style="align-self:flex-start;"><i class="ti ti-plus" aria-hidden="true"></i>Adicionar jogador perigoso</button></div>
       <div class="fgrp ff"><label class="flbl">Observações</label><textarea class="ftxt" id="c-advo" placeholder="Padrões ofensivos e defensivos, vulnerabilidades, bola parada..."></textarea></div>
     </div>
   </div>
@@ -2377,7 +2378,7 @@ function swTab(t,btn){
   document.getElementById('sb-'+t)?.classList.remove('hidden');
   if(btn)btn.classList.add('active');
   document.querySelector('.abody')?.classList.toggle('full',t==='campo');
-  if(t==='campo'){const f=document.getElementById('campoFrame');if(f&&!f.getAttribute('src'))f.src='campo-tatico.html?v=4';else if(f)requestAnimationFrame(()=>{try{f.contentWindow.psWake&&f.contentWindow.psWake();}catch(_){}});}
+  if(t==='campo'){const f=document.getElementById('campoFrame');if(f&&!f.getAttribute('src'))f.src='campo-tatico.html?v=5';else if(f)requestAnimationFrame(()=>{try{f.contentWindow.psWake&&f.contentWindow.psWake();}catch(_){}});}
   if(t==='hist'){renderHist();loadHist().then(renderHist);}
   if(t==='dashboard')carregarDashboard();
   if(t==='planos')loadPlanos();
@@ -2387,7 +2388,49 @@ function gt(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth',b
 
 // ===== UTILS =====
 function v(id){return document.getElementById(id)?.value?.trim()||'';}
-function selC(el,hid,val){el.closest('.cr').querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');document.getElementById(hid).value=val;}
+function selC(el,hid,val){el.closest('.cr').querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');document.getElementById(hid).value=val;if(hid==='c-form')escPorFormacao(val);}
+// ===== Escalação do Clube acompanha a formação escolhida =====
+const ESC_SLOTS=['c-gk','c-z1','c-z2','c-ld','c-le','c-v1','c-v2','c-mei','c-pd','c-pej','c-ca'];
+const ESC_POS=(()=>{
+  const G='Goleiro',L4=['Lateral direito','Zagueiro 1','Zagueiro 2','Lateral esquerdo'],Z3=['Zagueiro direito','Zagueiro central','Zagueiro esquerdo'],
+    Z5a=['Ala direito','Zagueiro direito','Zagueiro central','Zagueiro esquerdo','Ala esquerdo'];
+  return{
+    '4-3-3':[G,...L4,'Volante','Meia central 1','Meia central 2','Ponta direita','Centroavante','Ponta esquerda'],
+    '4-4-2':[G,...L4,'Meia direita','Volante 1','Volante 2','Meia esquerda','Atacante 1','Atacante 2'],
+    '4-2-3-1':[G,...L4,'Volante 1','Volante 2','Meia direita','Meia central','Meia esquerda','Centroavante'],
+    '4-1-4-1':[G,...L4,'Volante','Meia direita','Meia central 1','Meia central 2','Meia esquerda','Centroavante'],
+    '4-3-2-1':[G,...L4,'Volante','Meia central 1','Meia central 2','Meia-atacante 1','Meia-atacante 2','Centroavante'],
+    '4-5-1':[G,...L4,'Meia direita','Volante','Meia central 1','Meia central 2','Meia esquerda','Centroavante'],
+    '4-4-1-1':[G,...L4,'Meia direita','Volante 1','Volante 2','Meia esquerda','Segundo atacante','Centroavante'],
+    '3-5-2':[G,...Z3,'Ala direito','Volante','Meia central 1','Meia central 2','Ala esquerdo','Atacante 1','Atacante 2'],
+    '3-4-3':[G,...Z3,'Ala direito','Volante 1','Volante 2','Ala esquerdo','Ponta direita','Centroavante','Ponta esquerda'],
+    '3-4-2-1':[G,...Z3,'Ala direito','Volante 1','Volante 2','Ala esquerdo','Meia-atacante 1','Meia-atacante 2','Centroavante'],
+    '3-6-1':[G,...Z3,'Ala direito','Volante 1','Volante 2','Meia central 1','Meia central 2','Ala esquerdo','Centroavante'],
+    '5-3-2':[G,...Z5a,'Volante','Meia central 1','Meia central 2','Atacante 1','Atacante 2'],
+    '5-4-1':[G,...Z5a,'Meia direita','Volante 1','Volante 2','Meia esquerda','Centroavante'],
+    '5-2-3':[G,...Z5a,'Volante 1','Volante 2','Ponta direita','Centroavante','Ponta esquerda']
+  };
+})();
+function escLabels(){return ESC_POS[document.getElementById('c-form')?.value]||ESC_POS['4-3-3'];}
+function escPorFormacao(f){
+  const nomes=ESC_POS[f]||ESC_POS['4-3-3'];
+  ESC_SLOTS.forEach((id,i)=>{const inp=document.getElementById(id);const lb=inp?.closest('.fgrp')?.querySelector('.flbl');if(lb)lb.textContent=nomes[i];if(inp)inp.setAttribute('aria-label',nomes[i]);});
+  const t=document.querySelector('#sc-esc .stitle');if(t)t.lastChild.textContent='Escalação · '+(ESC_POS[f]?f:'4-3-3');
+}
+function perigososLista(){return [...document.querySelectorAll('#sc-adv input[id^="c-j"]')];}
+function perigososTexto(){const l=perigososLista().map(i=>i.value.trim()).filter(Boolean);return l.length?l.join(' | '):'—';}
+function renumPerigosos(){perigososLista().forEach((inp,i)=>{const lb=inp.closest('.fgrp').querySelector('.flbl span, .flbl');const t=inp.closest('.fgrp').querySelector('.pj-lbl');if(t)t.textContent='Jogador perigoso '+(i+1);});
+  const b=document.querySelector('#c-jmais button');if(b)b.disabled=perigososLista().length>=11;}
+function addPerigoso(){
+  const n=perigososLista().length;if(n>=11){showToast('⚠ Limite de 11 jogadores perigosos.');return;}
+  const id='c-j'+Date.now().toString(36);
+  const g=document.createElement('div');g.className='fgrp';
+  g.innerHTML='<label class="flbl" for="'+id+'" style="display:flex;align-items:center;justify-content:space-between;gap:8px;"><span class="pj-lbl">Jogador perigoso '+(n+1)+'</span><button type="button" class="btn bg btn-sm" style="padding:0 8px;height:26px;" aria-label="Remover este jogador"><i class="ti ti-x" aria-hidden="true"></i></button></label><input class="finp" id="'+id+'" placeholder="Nome e posição">';
+  g.querySelector('button').onclick=()=>{g.remove();renumPerigosos();};
+  document.getElementById('c-jmais').before(g);renumPerigosos();g.querySelector('input').focus();
+}
+function escTexto(){const n=escLabels();return ESC_SLOTS.map((id,i)=>n[i]+': '+(v(id)||'—')).join(' | ');}
+document.addEventListener('DOMContentLoaded',()=>escPorFormacao(document.getElementById('c-form')?.value));
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800);}
 function limpar(tid){document.querySelectorAll('#'+tid+' input,#'+tid+' select,#'+tid+' textarea').forEach(el=>{if(el.type==='range')el.value=70;else if(el.type!=='hidden')el.value='';});showToast('Formulário limpo.');}
 
@@ -2507,10 +2550,10 @@ function mkPromptClube(){
 Gere relatório tático: 1.IDENTIDADE TÁTICA 2.ANÁLISE DEFENSIVA 3.ANÁLISE OFENSIVA 4.TRANSIÇÕES ${v('c-adv')?'5.ADVERSÁRIO':''} ${v('pj-g')?'6.PÓS-JOGO':''} 7.PONTOS FORTES 8.PONTOS DE ATENÇÃO 9.RECOMENDAÇÕES
 
 CLUBE: ${v('c-nome')} | CAT: ${v('c-cat')} | COMP: ${v('c-comp')} | FORM: ${v('c-form')} | TREIN: ${v('c-trein')}
-ESC: GK:${v('c-gk')} Z1:${v('c-z1')} Z2:${v('c-z2')} LD:${v('c-ld')} LE:${v('c-le')} V1:${v('c-v1')} V2:${v('c-v2')} MEI:${v('c-mei')} PD:${v('c-pd')} PE:${v('c-pej')} CA:${v('c-ca')}
+ESCALAÇÃO (${v('c-form')}): ${escTexto()}
 OBS: ${v('c-obst')||'-'}
 MÉT: Posse:${v('c-pos')||'-'}% PPDA:${v('c-ppda')||'-'} xG:${v('c-xg')||'-'} xGA:${v('c-xga')||'-'} Gols:${v('c-gols')||'-'} GS:${v('c-gs')||'-'} Pass%:${v('c-pass')||'-'} Chutes:${v('c-chut')||'-'} Duel%:${v('c-duel')||'-'}
-${v('c-adv')?`ADV: ${v('c-adv')} FORM:${v('c-advf')} EST:${v('c-adve')} LOCAL:${v('c-advl')} J1:${v('c-j1')} J2:${v('c-j2')} OBS:${v('c-advo')}`:''}
+${v('c-adv')?`ADV: ${v('c-adv')} FORM:${v('c-advf')} EST:${v('c-adve')} LOCAL:${v('c-advl')} JOGADORES PERIGOSOS: ${perigososTexto()} OBS:${v('c-advo')}`:''}
 ${v('pj-g')?`PJ: ${v('c-nome')||'Time'} ${v('pj-n')||'0'}x${v('pj-a')||'0'} ${v('pj-r')} ${v('pj-l')} | ${v('pj-g')} | POS:${v('pj-pos')} AT:${v('pj-at')} DEF:${v('pj-def')} OF:${v('pj-of')} REC:${v('pj-rec')}`:''}
 Terminologia futebol brasileiro. Não mencione o prompt.`;
 }

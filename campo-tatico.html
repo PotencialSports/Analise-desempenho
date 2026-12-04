@@ -832,7 +832,10 @@ function buildTools(){
   html+=`<div class="sep"></div><button class="tb" id="bDelLast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-1"/></svg></button>
   <button class="tb" id="bDelAll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>`;
   el.innerHTML=html;
-  el.addEventListener('click',e=>{const b=e.target.closest('.tb');if(b)setTool(b.dataset.t);
+  const team11=k=>`<button class="tb t11" id="bTeam${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="8" r="2.6" ${k==='A'?'fill="currentColor"':''}/><circle cx="12" cy="6" r="2.6" ${k==='A'?'fill="currentColor"':''}/><circle cx="18" cy="8" r="2.6" ${k==='A'?'fill="currentColor"':''}/><circle cx="9" cy="15" r="2.6" ${k==='A'?'fill="currentColor"':''}/><circle cx="15" cy="15" r="2.6" ${k==='A'?'fill="currentColor"':''}/><text x="12" y="23.5" font-size="6.5" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none" font-family="Barlow">11</text></svg></button>`;
+  el.querySelector('.tb[data-t="playerB"]').insertAdjacentHTML('afterend',team11('A')+team11('B'));
+  el.addEventListener('click',e=>{const b=e.target.closest('.tb');if(b&&b.dataset.t)setTool(b.dataset.t);
+    const t11=e.target.closest('.t11');if(t11)put11(t11.id.slice(-1));
     const s=e.target.closest('.sw');if(s){ui.dcol=s.dataset.c;el.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===s));const d=findSel();if(isDraw(d)){snap();d.color=ui.dcol;changed();inspector();}}
     if(e.target.closest('#bDelLast')){const dr=F().dr;if(!dr.length){toast('Nenhum desenho neste quadro');return;}snap();dr.pop();ui.sel=null;inspector();changed();}
     if(e.target.closest('#bDelAll')){if(!F().dr.length){toast('Nenhum desenho neste quadro');return;}snap();F().dr=[];ui.sel=null;inspector();changed();toast('Desenhos do quadro apagados — Ctrl+Z desfaz');}});
@@ -1043,6 +1046,15 @@ function uiPrefs(save){
 function togglePanel(){document.body.classList.toggle('nopanel');uiPrefs(true);setTimeout(resize,30);}
 function toggleTl(){document.body.classList.toggle('tlmin');$('#bTl svg').innerHTML=document.body.classList.contains('tlmin')?'<path d="m6 15 6-6 6 6"/>':'<path d="m6 9 6 6 6-6"/>';uiPrefs(true);setTimeout(resize,30);}
 
+/* ---------- 11 em campo com um clique ---------- */
+function put11(team){
+  const had=S.objs.filter(o=>o.type==='player'&&o.team===team).length;
+  applyForm(team,S.teams[team].form||'4-4-2');
+  ui.sel=null;ui.multi.clear();inspector();
+  const nm=S.teams[team].name||(team==='A'?'Sua equipe':'Adversário');
+  toast(had?`${nm} reorganizada no ${S.teams[team].form} — Ctrl+Z desfaz`:`${nm} em campo no ${S.teams[team].form} — troque a formação no painel`);
+}
+
 /* ---------- dicas (nome + o que faz) ---------- */
 const TOOL_DESC={
  select:'Clique numa peça ou desenho para selecionar e arraste para mover. Arraste no campo vazio para selecionar várias peças.',
@@ -1088,6 +1100,8 @@ const TIPS={
  '#zIn':['Aumentar zoom','Aproxima o campo. A rodinha do mouse também dá zoom.','+'],
  '#zLbl':['Nível de zoom','Clique para voltar a 100%.','0'],
  '#zFit':['Ajustar à tela','Volta o campo inteiro para a tela.','0'],
+ '#bTeamA':['11 em campo · sua equipe','Coloca os 11 jogadores da sua equipe de uma vez, na formação escolhida no painel. Se já estiverem em campo, reorganiza.'],
+ '#bTeamB':['11 em campo · adversário','Coloca os 11 adversários de uma vez, na formação escolhida no painel. Se já estiverem em campo, reorganiza.'],
  '#bDelLast':['Apagar último desenho','Remove a última seta, zona ou texto deste quadro.'],
  '#bDelAll':['Apagar todos os desenhos','Limpa todos os desenhos deste quadro. As peças ficam.'],
  '#bFromArrows':['Próximo quadro pelas setas','Cria o quadro seguinte levando cada jogador e a bola até a ponta da sua seta.'],
