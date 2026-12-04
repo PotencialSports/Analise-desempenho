@@ -1,6 +1,6 @@
 // Potencial Sports — service worker (permite instalar o app e abrir rápido).
 // Só guarda arquivos do próprio site; login, IA e dados sempre vão direto para a internet.
-const CACHE = 'ps-v2';
+const CACHE = 'ps-v3';
 const SHELL = ['./', './index.html', './campo-tatico.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
